@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watermark Cleaner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Watermark Cleaner</h1>
+            <p class="subtitle">Добавление и удаление водяных знаков на изображениях</p>
+        </header>
+
+        <div class="tab-container">
+            <button class="tab active" id="tab-add">Добавить знак</button>
+            <button class="tab" id="tab-remove">Удалить знак</button>
+        </div>
+
+        <!-- Режим добавления -->
+        <div id="mode-add">
+            <div class="upload-area" id="drop-area-add">
+                <div class="upload-icon">📷</div>
+                <p>Перетащите изображение или нажмите для выбора</p>
+                <input type="file" id="file-add" accept="image/*" hidden>
+            </div>
+
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label for="watermark-text">Текст знака</label>
+                    <input type="text" id="watermark-text" placeholder="Ваш текст" value="Sample">
+                </div>
+                <div class="control-group">
+                    <label for="watermark-color">Цвет</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="watermark-color" value="#ffffff">
+                        <span class="color-hex">#ffffff</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="font-size">Размер шрифта (px)</label>
+                    <div class="range-with-value">
+                        <input type="range" id="font-size" min="10" max="500" step="10" value="100">
+                        <span class="range-value" id="font-size-value">100px</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="opacity">Прозрачность</label>
+                    <div class="range-with-value">
+                        <input type="range" id="opacity" min="0.1" max="1" step="0.1" value="0.5">
+                        <span class="range-value" id="opacity-value">0.5</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="position">Позиция</label>
+                    <select id="position">
+                        <option value="center">Центр</option>
+                        <option value="top-left">Верх-лево</option>
+                        <option value="top-right">Верх-право</option>
+                        <option value="bottom-left">Низ-лево</option>
+                        <option value="bottom-right">Низ-право</option>
+                        <option value="tile">Плитка</option>
+                        <option value="custom">Вручную (клик по превью)</option>
+                    </select>
+                </div>
+                <div class="control-group custom-coords hidden" id="custom-coords">
+                    <label>Координаты X / Y (%)</label>
+                    <div class="coord-inputs">
+                        <input type="number" id="pos-x" min="0" max="100" value="50" placeholder="X%">
+                        <input type="number" id="pos-y" min="0" max="100" value="50" placeholder="Y%">
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="rotation">Поворот (градусы)</label>
+                    <div class="range-with-value">
+                        <input type="range" id="rotation" min="-180" max="180" step="5" value="0">
+                        <span class="range-value" id="rotation-value">0°</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="primary" id="process-add" disabled>Наложить водяной знак</button>
+        </div>
+
+        <!-- Режим удаления -->
+        <div id="mode-remove" class="hidden">
+            <div class="upload-area" id="drop-area-remove">
+                <div class="upload-icon">🖼️</div>
+                <p>Перетащите изображение или нажмите для выбора</p>
+                <input type="file" id="file-remove" accept="image/*" hidden>
+            </div>
+            <button class="primary" id="process-remove" disabled>Удалить водяной знак</button>
+        </div>
+
+        <!-- Превью -->
+        <div class="preview-section">
+            <div class="preview-card">
+                <h3>Исходное изображение</h3>
+                <div class="image-container" id="original-container">
+                    <img id="original-preview" src="" alt="Оригинал" class="hidden">
+                    <p class="placeholder" id="no-original">Выберите файл</p>
+                </div>
+            </div>
+            <div class="preview-card">
+                <h3>Результат</h3>
+                <div class="image-container">
+                    <img id="result-preview" src="" alt="Результат" class="hidden">
+                    <p class="placeholder" id="no-result">Ожидание обработки</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Обработка изображения...</p>
+        </div>
+        <a id="download-link" class="download-link hidden" href="#" download="result.png">Скачать результат</a>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
